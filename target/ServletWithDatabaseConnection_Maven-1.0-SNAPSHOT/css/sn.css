@@ -1,0 +1,132 @@
+    html {
+        background: white;
+        color: black;
+    }
+    
+    header {
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        height: 10vh;
+        width: 100%;
+        z-index: 1;
+        background: #d25c2f;
+        color: white;
+        text-decoration: wavy;
+        font-family: sans-serif;
+        text-align: center;
+        box-shadow: 1px 1px 5px gray;
+    }
+    
+    form {
+        width: 100%;
+        margin-top: 18vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    label {
+        display: flex;
+        flex-direction: column;
+        margin-top: 3vh;
+        margin-bottom: 3vh;
+        width: 28vw;
+        align-self: center;
+        color: #6d1e00;
+        font-size: large;
+        margin-left: 6vw;
+    }
+    
+    input {
+        background: top;
+        border: 4px solid #af4117 !important;
+        border-radius: 10px;
+        padding: 5px;
+        border: none;
+        height: 5vh;
+        width: 23vw;
+        outline: none;
+    }
+    
+    .no-margin {
+        margin: 0;
+    }
+    
+    .checkradio-label {
+        margin-left: 0 !important;
+    }
+    
+    input[type="radio"] {
+        width: 18px !important;
+    }
+    
+    input[type="checkbox"] {
+        width: 18px !important;
+    }
+    
+    select {
+        background: top;
+        border: 4px solid #af4117;
+        border-radius: 10px;
+        height: 5vh;
+        width: 23vw;
+        outline: none;
+    }
+    
+    textarea {
+        background: top;
+        border: 4px solid #af4117;
+        color: #af4117;
+        border-radius: 10px;
+        width: 23vw;
+    }
+    
+    div#addressError {
+        color: red;
+        text-align: center;
+    }
+    
+    div#map {
+        width: 26vw;
+        height: 30vh;
+        align-self: center;
+    }
+    
+    button#showMap {
+        align-self: center;
+        display: none;
+        margin-top: 0vh;
+        margin-left: 0vw;
+        width: 8vw;
+        height: 6vh;
+    }
+    
+    #getlocation {
+        align-self: center;
+        width: 12vw;
+        height: 5vh;
+        font-size: small;
+        background: rgb(239, 239, 239)
+    }
+    
+    button {
+        width: 3vw;
+        height: 3vh;
+        display: flex;
+        font-size: initial;
+        align-items: center;
+        border: 3px solid #af4117;
+        border-radius: 10px;
+        outline: none;
+        margin-bottom: 2vh;
+    }
+    .gender, .typeUser, .blooddonor
+    {
+        display: inline-flex;
+    }
+    #amkaError{
+        text-align: center;
+        font-weight: bold;
+        color: red ;
+        margin-bottom: 15px;
+    }

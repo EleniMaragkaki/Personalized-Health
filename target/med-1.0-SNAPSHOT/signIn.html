@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="http://www.openlayers.org/api/OpenLayers.js"></script>
+    <script src="./js/sn.js"></script>
+
+    <script src="./js/signIn.js"></script>
+    <link rel="stylesheet" href="css/sn.css" />
+    <title>Sign In</title>
+  </head>
+
+  <body>
+    <header>
+      <h1 id="header-title">Sign In</h1>
+    </header>
+    <div id="user-options" class="user-options">
+      <button id="edit-btn" onclick="changeView('edit')">Edit profile</button>
+      <button id="bmi-btn" onclick="changeView('bmi')">
+        View BMI & Ideal weight
+      </button>
+      <button id="doctors-btn" onclick="changeView('doctors')">Doctors</button>
+    </div>
+    <div id="outerDiv">
+      <form id="singInForm" onsubmit="signInRequest(event)">
+        <div id="detectError"></div>
+        <label for="username"
+          >*Username:
+          <input
+            id="username"
+            name="username"
+            title="Please enter your username"
+          />
+        </label>
+
+        <label for="password"
+          >*Password:
+          <input
+            id="password"
+            name="password"
+            type="password"
+            title="Please enter your password"
+          />
+        </label>
+
+        <label for="loginLabel">
+          <input name="Login" type="submit" />
+        </label>
+      </form>
+      <div id="login-error" class="unsuccesful-login"></div>
+    </div>
+  </body>
+</html>

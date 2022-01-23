@@ -1,0 +1,229 @@
+html {
+  background: white;
+  color: black;
+}
+
+header {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  height: 10vh;
+  width: 100%;
+  z-index: 1;
+  background: #d25c2f;
+  color: white;
+  text-decoration: wavy;
+  font-family: sans-serif;
+  text-align: center;
+  box-shadow: 1px 1px 5px gray;
+}
+
+form {
+  width: 100%;
+  margin-top: 10vh;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3vh;
+  margin-bottom: 3vh;
+  width: 28vw;
+  align-self: center;
+  color: #6d1e00;
+  font-size: large;
+  margin-left: 6vw;
+}
+
+input {
+  background: top;
+  border: 4px solid #af4117 !important;
+  border-radius: 10px;
+  padding: 5px;
+  border: none;
+  height: 5vh;
+  width: 23vw;
+  outline: none;
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.checkradio-label {
+  margin-left: 0 !important;
+}
+
+input[type="radio"] {
+  width: 18px !important;
+}
+
+input[type="checkbox"] {
+  width: 18px !important;
+}
+
+select {
+  background: top;
+  border: 4px solid #af4117;
+  border-radius: 10px;
+  height: 5vh;
+  width: 23vw;
+  outline: none;
+}
+
+textarea {
+  background: top;
+  border: 4px solid #af4117;
+  color: #af4117;
+  border-radius: 10px;
+  width: 23vw;
+}
+
+#addressError {
+  color: red;
+  text-align: center;
+}
+
+#map {
+  width: 26vw;
+  height: 30vh;
+  align-self: center;
+  position: relative;
+}
+
+#showMap {
+  align-self: center;
+  display: none;
+  margin-top: 0vh;
+  margin-left: 0vw;
+  width: 8vw;
+  height: 6vh;
+}
+
+#getlocation {
+  align-self: center;
+  width: 12vw;
+  height: 5vh;
+  font-size: small;
+  background: rgb(239, 239, 239);
+}
+input[type="submit"] {
+  cursor: pointer;
+}
+button {
+  cursor: pointer;
+  width: 3vw;
+  height: 3vh;
+  display: flex;
+  font-size: initial;
+  align-items: center;
+  border: 3px solid #af4117;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 2vh;
+}
+.gender,
+.typeUser,
+.blooddonor {
+  display: inline-flex;
+}
+#amkaError,
+#emailError,
+#usernameEror,
+#amkaErrorexists,
+#addressError #checkboxError {
+  text-align: center;
+  font-weight: bold;
+  color: red;
+  margin-bottom: 15px;
+}
+
+.succesful-registration,
+.succesful-login {
+  margin-top: 45vh;
+  font-size: 40px;
+  text-align: center;
+  font-weight: bold;
+  color: #af4117;
+}
+
+.unsuccesful-login {
+  margin-top: 5vh;
+  font-size: 40px;
+  text-align: center;
+  font-weight: bold;
+  color: #af4117;
+}
+
+.user-options {
+  margin-top: 15vh;
+  display: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-options button {
+  transition: 0.4s;
+  width: unset;
+  height: 5vh;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.bmi-section {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.doctor-card-list {
+  display: flex;
+  gap: 25px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.doctor-card {
+  padding: 15px;
+  box-shadow: 0px 0px 8px 2px #dfdfdf;
+  border-radius: 5px;
+}
+
+#outer
+{ margin-top: 8%;
+    width:100%;
+    text-align: center;
+}
+.inner
+{
+    display: inline-block;
+    margin-left: 1%;
+}
+#signInBtn {
+  margin-left: 3vw;
+  width: 6vw;
+  height: 5vh;
+}
+#signUpBtn {
+  width: 13vw;
+  height: 5vh;
+}
+
+#header-title
+{
+  cursor: pointer;
+}
+
+#createAcclogo {
+  margin-top: 16vh;
+  margin-left: 1vw;
+  text-decoration: wavy;
+  font-family: sans-serif;
+  text-align: center;
+  color: #b63809;
+}
