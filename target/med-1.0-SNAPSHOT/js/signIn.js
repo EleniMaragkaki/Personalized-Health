@@ -81,7 +81,7 @@ function showEditForm() {
       const blooddonor = user.blooddonor === 1 ? true : false;
       const no = user.blooddonor === 0 ? true : false;
       const bloodtype = user.bloodtype;
-      console.log(document.querySelector("#outerDiv"));
+      //   console.log(document.querySelector("#outerDiv"));
       document.querySelector("#outerDiv").innerHTML = `
   <form id="editForm" onsubmit="updateUserData(event)">
   <label for="username">*Username:        
@@ -413,9 +413,12 @@ function refreshBmi() {
     if (this.readyState === this.DONE && this.status == 200) {
       let user = JSON.parse(this.responseText);
       const gender = user.gender;
-      console.log(user.birthdate)
-      console.log(user.birthdate.getFullYear())
-      const birthdate = Date.parse(user.birthdate);
+      console.log(user.birthdate);
+      // console.log(user.birthdate.getFullYear())
+      // (user.birthdate).substring(0, 4);
+      let birthdate = new Date(user.birthdate);
+
+      // let birthdate = user.birthdate;
       console.log(birthdate);
 
       var difference = Date.now() - birthdate.getTime();
@@ -463,32 +466,36 @@ function refreshBmi() {
 }
 
 function getIdealWeight(gender, height) {
-  const xhr = new XMLHttpRequest();
+  console.log(gender, height);
+  try {
+    const xhr = new XMLHttpRequest();
 
-  xhr.addEventListener("readystatechange", function () {
-    if (this.readyState === this.DONE) {
-      document.querySelector("#ideal-weight-value").innerHTML = JSON.parse(
-        this.responseText
-      ).data.Devine;
-    }
-  });
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === this.DONE) {
+        document.querySelector("#ideal-weight-value").innerHTML = JSON.parse(
+          this.responseText
+        ).data.Devine;
+      }
+    });
 
-  xhr.open(
-    "GET",
-    "https://fitness-calculator.p.rapidapi.com/idealweight?gender=" +
-      gender +
-      "&height=" +
-      height,
-    true
-  );
-  xhr.setRequestHeader("x-rapidapi-host", "fitness-calculator.p.rapidapi.com");
-  xhr.setRequestHeader(
-    "x-rapidapi-key",
-    "38ab31a8efmsh133dbe7d5e6ea81p14729bjsn2bc4eeb420fe"
-  );
-  xhr.send();
+    xhr.open(
+      "GET",
+      "https://fitness-calculator.p.rapidapi.com/idealweight?gender=" +
+        gender.toLowerCase() +
+        "&height=" +
+        height,
+      true
+    );
+    xhr.setRequestHeader(
+      "x-rapidapi-host",
+      "fitness-calculator.p.rapidapi.com"
+    );
+    xhr.setRequestHeader(
+      "x-rapidapi-key",
+      "38ab31a8efmsh133dbe7d5e6ea81p14729bjsn2bc4eeb420fe"
+    );
+    xhr.send();
+  } catch (err) {
+    throw new Error("mothefaka");
+  }
 }
-
-
-
-

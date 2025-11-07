@@ -1,0 +1,174 @@
+<html>
+
+<head>
+    <script src="script.js"></script>
+    <!--<link rel="stylesheet" type="text/css" href="style.css" /> -->
+    <title>User</title>
+</head>
+
+<body>
+    <div id="body">
+        <h1>Select action:</h1>
+
+        <form>
+            <button type="button">Find nearest doctor</button>  
+            
+        </form>
+
+
+        <form>
+            <button type="button" onclick="viewFunction()">View appointments</button>
+            <div id="view_div" hidden>
+
+                 <p>Doctor:</p>
+                 <p>Hours:</p>
+            </div>
+        </form>
+        
+            <form>
+            <button type="button" onclick="bookFunction()">Book appointment</button>
+            <div id="book_div" hidden>
+
+            </div>
+        </form>
+
+        <form>
+            <button type="button" onclick="cancelFunction()">Cancel appointment</button>
+            <div id="cancel_div" hidden>
+
+                <label for="doctor_name">Doctor name:</label><br>
+                <input type="text" id="doc_name" name="doctor_name"><br>
+                <label for="date">Date & Hour:</label><br>
+                <input type="text" id="cancel_hour" name="date"><br>
+
+            </div>
+
+        </form>
+   
+        <h2>Examinations:</h2>
+        
+         <form>
+            <button type="button" onclick="submitFunction()">Submit</button>
+            <div id="submit_div" hidden>
+                 <label for="id">ID:</label><br>
+                <input type="text" id="id" name="id"><br>
+                
+                <label for="AMKA">AMKA:</label><br>
+                <input type="text" id="amka" name="AMKA"><br>
+                
+                <label for="date">Date:</label><br>
+                <input type="text" id="date" name="date"><br>
+                
+                <label for="center">Medical center:</label><br>
+                  <input type="text" id="center" name="center"><br>
+                  
+                <label for="blood">Blood sugar:</label><br>
+                 <input type="text" id="blood" name="blood"><br>
+                 
+                <label for="blood_l">Blood level:</label><br>
+                 <input type="text" id="blood_l" name="blood_l"><br>
+                 
+                <label for="chol">Cholesterol:</label><br>
+                 <input type="text" id="chol" name="chol"><br>
+                 
+                <label for="chol_l">Cholesterol level:</label><br>
+                 <input type="text" id="chol_l" name="chol_l"><br>
+                
+                 <label for="iron">Iron:</label><br>
+                 <input type="text" id="iron" name="iron"><br>
+                 
+                <label for="iron_l">Iron level:</label><br>
+                 <input type="text" id="iron_l" name="iron_l"><br>
+                
+                 <label for="D3">Vitamin D3 :</label><br>
+                 <input type="text" id="D3" name="D3"><br>
+                 
+                <label for="D3_L">Vitamin D3 level:</label><br>
+                <input type="text" id="D3_L" name="D3_L"><br>
+                
+                <label for="B12">Vitamin B12 :</label><br>     
+                <input type="text" id="B12" name="B12"><br>
+                
+                <label for="B12_L">Vitamin b12 level:</label><br>
+                <input type="text" id="B12_L" name="B12_L"><br>
+                
+            </div>
+        </form>
+        
+        <form>
+            <button type="button" onclick="view_Exams_Function()">View</button>
+            <div id="view_exams_div" hidden>
+
+            </div>
+        </form>
+  
+               
+        <form>
+            <br><label for="date">Compare examinations:</label>
+            <input type="date" id="date" name="date">
+            <input type="submit">
+        </form>
+        
+          <form>
+            <br><label for="date">View treatment :</label>
+            
+        </form>
+        
+          <form>
+            <br><label for="date">Message doctor</label>
+             <label for="doctor_msg">Doctor name:</label><br>     
+             <input type="text" id="doctor_msg" name="doctor_msg"><br>
+        </form>
+
+    </div>
+</body>
+
+        <!-- JAVASCRIPT   -->
+<script>
+    function bookFunction() {
+        var x = document.getElementById("book_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function viewFunction() {
+        var x = document.getElementById("view_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function cancelFunction() {
+        var x = document.getElementById("cancel_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function submitFunction(){
+        var x = document.getElementById("submit_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    
+       function view_Exams_Function(){
+        var x = document.getElementById("view_exams_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>
+
+</html>

@@ -5,10 +5,8 @@
  */
 package servlets;
 
-import database.tables.EditDoctorTable;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.stream.Collectors;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -48,20 +46,20 @@ public class SignIn extends HttpServlet {
         }
     }
 
-    protected void signInSimpleUser(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException, ClassNotFoundException {
-        String docData;
-        response.setContentType("application/json");
-        {
-
-            docData = request.getReader().lines().collect(Collectors.joining(System.lineSeparator()));
-            EditDoctorTable edt = new EditDoctorTable();
-            edt.addDoctorFromJSON(docData);
-            PrintWriter out = response.getWriter();
-            response.setStatus(200);
-            out.println("Doctor registered successfuly");
-        }
-    }
+//    protected void signInSimpleUser(HttpServletRequest request, HttpServletResponse response)
+//            throws ServletException, IOException, ClassNotFoundException {
+//        String docData;
+//        response.setContentType("application/json");
+//        {
+//
+//            docData = request.getReader().lines().collect(Collectors.joining(System.lineSeparator()));
+//            EditDoctorTable edt = new EditDoctorTable();
+//            edt.addDoctorFromJSON(docData);
+//            PrintWriter out = response.getWriter();
+//            response.setStatus(200);
+//            out.println("Doctor registered successfuly");
+//        }
+//    }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**

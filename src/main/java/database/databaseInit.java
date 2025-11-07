@@ -43,8 +43,12 @@ public class databaseInit {
     }
 
     public void initDatabase() throws SQLException, ClassNotFoundException {
+
         Connection conn = getInitialConnection();
         Statement stmt = conn.createStatement();
+        System.out.println("Executing DROP DATABASE HY359");
+        stmt.execute("DROP DATABASE HY359");
+        System.out.println("Executed DROP DATABASE HY359");
         stmt.execute("CREATE DATABASE HY359");
         stmt.close();
         conn.close();
@@ -166,12 +170,20 @@ public class databaseInit {
         ebt.addBloodTestFromJSON(bloodTestjson);
 
         //Randevouz
-        String randevouzJSON = "{\"doctor_id\":\"1\",\"date_time\":\"2021-10-29 15:00:00\","
+        String randevouzJSON = "{\"doctor_id\":\"1\",\"user_id\":\"1\", \"date_time\":\"2022-02-25 15:00:00\","
+                + "\"price\":\"50\","
+                + "\"doctor_info\":\"Krata covid pass\", \"status\":\"selected\"}";
+        String randevouzJSON1 = "{\"doctor_id\":\"1\",\"user_id\":\"1\",\"date_time\":\"2022-02-25 19:00:00\","
+                + "\"price\":\"50\","
+                + "\"doctor_info\":\"Krata covid pass\", \"status\":\"selected\"}";
+        String randevouzJSON2 = "{\"doctor_id\":\"1\",\"date_time\":\"2022-02-25 17:00:00\","
                 + "\"price\":\"50\","
                 + "\"doctor_info\":\"Krata covid pass\", \"status\":\"free\"}";
+
         EditRandevouzTable er = new EditRandevouzTable();
         er.addRandevouzFromJSON(randevouzJSON);
-
+        er.addRandevouzFromJSON(randevouzJSON1);
+        er.addRandevouzFromJSON(randevouzJSON2);
         //Treatment
         EditTreatmentTable ert = new EditTreatmentTable();
         String trjson = "{\"doctor_id\":\"1\",\"user_id\":\"1\",\"start_date\":\"2021-10-26\","

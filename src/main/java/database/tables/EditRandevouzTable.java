@@ -21,22 +21,20 @@ import java.util.logging.Logger;
  */
 public class EditRandevouzTable {
 
-   
-    public void addRandevouzFromJSON(String json) throws ClassNotFoundException{
-         Randevouz r=jsonToRandevouz(json);
-         createNewRandevouz(r);
+    public void addRandevouzFromJSON(String json) throws ClassNotFoundException {
+        Randevouz r = jsonToRandevouz(json);
+        createNewRandevouz(r);
     }
-    
-    
-     public Randevouz databaseToRandevouz(int id) throws SQLException, ClassNotFoundException{
-         Connection con = DB_Connection.getConnection();
+
+    public Randevouz databaseToRandevouz(int id) throws SQLException, ClassNotFoundException {
+        Connection con = DB_Connection.getConnection();
         Statement stmt = con.createStatement();
 
         ResultSet rs;
         try {
             rs = stmt.executeQuery("SELECT * FROM randevouz WHERE randevouz_id= '" + id + "'");
             rs.next();
-            String json=DB_Connection.getResultsToJSON(rs);
+            String json = DB_Connection.getResultsToJSON(rs);
             Gson gson = new Gson();
             Randevouz bt = gson.fromJson(json, Randevouz.class);
             return bt;
@@ -46,36 +44,30 @@ public class EditRandevouzTable {
         }
         return null;
     }
-    
-    
-    
 
-      
-     public Randevouz jsonToRandevouz(String json) {
+    public Randevouz jsonToRandevouz(String json) {
         Gson gson = new Gson();
         Randevouz r = gson.fromJson(json, Randevouz.class);
         return r;
     }
-     
-         
-      public String randevouzToJSON(Randevouz r) {
+
+    public String randevouzToJSON(Randevouz r) {
         Gson gson = new Gson();
 
         String json = gson.toJson(r, Randevouz.class);
         return json;
     }
 
-
     public void updateRandevouz(int randevouzID, int userID, String info, String status) throws SQLException, ClassNotFoundException {
         Connection con = DB_Connection.getConnection();
         Statement stmt = con.createStatement();
-        String updateQuery = "UPDATE randevouz SET user_id='" + userID + "',status='" + status +"',user_info='" + info + "' WHERE randevouz_id = '" + randevouzID + "'";
+        String updateQuery = "UPDATE randevouz SET user_id='" + userID + "',status='" + status + "',user_info='" + info + "' WHERE randevouz_id = '" + randevouzID + "'";
         stmt.executeUpdate(updateQuery);
         stmt.close();
         con.close();
     }
 
-    public void deleteRandevouz(int randevouzID) throws SQLException, ClassNotFoundException{
+    public void deleteRandevouz(int randevouzID) throws SQLException, ClassNotFoundException {
         Connection con = DB_Connection.getConnection();
         Statement stmt = con.createStatement();
         String deleteQuery = "DELETE FROM randevouz WHERE randevouz_id='" + randevouzID + "'";
@@ -83,8 +75,6 @@ public class EditRandevouzTable {
         stmt.close();
         con.close();
     }
-
-
 
     public void createRandevouzTable() throws SQLException, ClassNotFoundException {
         Connection con = DB_Connection.getConnection();
@@ -141,23 +131,91 @@ public class EditRandevouzTable {
         }
     }
 
-    public Randevouz ReturnDocRandevouz(int Docid) throws SQLException, ClassNotFoundException {
+    public Randevouz GetDocRandevouz(int Docid) throws SQLException, ClassNotFoundException {
         Connection con = DB_Connection.getConnection();
         Statement stmt = con.createStatement();
 
         ResultSet rs;
         try {
-            rs = stmt.executeQuery("SELECT * FROM randevouz WHERE randevouz_id= '" + id + "'");
+            rs = stmt.executeQuery("SELECT * FROM randevouz WHERE doctor_id= '" + Docid + "'");
             rs.next();
             String json = DB_Connection.getResultsToJSON(rs);
             Gson gson = new Gson();
-            Randevouz bt = gson.fromJson(json, Randevouz.class);
-            return bt;
+            Randevouz docRndevouz = gson.fromJson(json, Randevouz.class);
+            return docRndevouz;
         } catch (Exception e) {
             System.err.println("Got an exception! ");
             System.err.println(e.getMessage());
         }
         return null;
     }
+
+    public String PrintDocRandevouz(int Docid, String day) throws SQLException, ClassNotFoundException {
+        Connection con = DB_Connection.getConnection();
+        Statement stmt = con.createStatement();
+
+        ResultSet rs;
+        String RandevouzArray = new String("");
+        try {
+            rs = stmt.executeQuery(""
+                    + "SELECT randevouz.date_time, users.firstname, randevouz.randevouz_id FROM randevouz, users "
+                    + "WHERE randevouz.doctor_id = " + Docid + " AND "
+                    + "TO_DAYS(randevouz.date_time) = TO_DAYS( \"" + day + "\") AND "
+                    + "randevouz.status = 'selected' AND "
+                    + "randevouz.user_id=users.user_id "
+                    + ";");
+
+            Integer counter = 0;
+            while (rs.next()) {
+                String randevouz = DB_Connection.getResultsToJSON(rs);
+                if (counter != 0) {
+                    RandevouzArray += "," + randevouz;
+                } else {
+                    RandevouzArray += randevouz;
+                }
+                counter++;
+            }
+            System.out.println(RandevouzArray);
+            return RandevouzArray;
+        } catch (Exception e) {
+            System.err.println("Got an exception! ");
+            System.err.println(e.getMessage());
+            return "Could not complete your request";
+        }
+    }
+
+//    public String PrintPatients(int Docid) throws SQLException, ClassNotFoundException {
+//        Connection con = DB_Connection.getConnection();
+//        Statement stmt = con.createStatement();
+//
+//        ResultSet rs;
+//        String RandevouzArray = new String("");
+//        try {
+//            rs = stmt.executeQuery(""
+//                    + "SELECT randevouz.date_time, users.firstname, users.user_id FROM randevouz, users "
+//                    + "WHERE randevouz.doctor_id = " + Docid + " AND "
+//                    + "TO_DAYS(randevouz.date_time) = TO_DAYS( \"" + day + "\") AND "
+//                    + "randevouz.status = 'selected' AND "
+//                    + "randevouz.user_id=users.user_id "
+//                    + ";");
+//
+//            Integer counter = 0;
+//            while (rs.next()) {
+//                String randevouz = DB_Connection.getResultsToJSON(rs);
+//                if (counter != 0) {
+//                    RandevouzArray += "," + randevouz;
+//                } else {
+//                    RandevouzArray += randevouz;
+//                }
+//                counter++;
+//            }
+//            System.out.println(RandevouzArray);
+//            return RandevouzArray;
+//        } catch (Exception e) {
+//            System.err.println("Got an exception! ");
+//            System.err.println(e.getMessage());
+//            return "Could not complete your request";
+//        }
+//    }
 
 }

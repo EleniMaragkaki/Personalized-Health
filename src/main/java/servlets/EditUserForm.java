@@ -67,7 +67,7 @@ public class EditUserForm extends HttpServlet {
                 }
             }
         } catch (SQLException err) {
-            System.out.println("Could not make SQL requet for allDoctors");
+            System.out.println("Could not make SQL request for allDoctors");
         }
 
     }

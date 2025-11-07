@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Admin actions</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <header>Select action:</header>
+        
+            <form>
+                <button type="button" onclick="viewFunction()">View Users</button>
+            <div id="view_div" hidden>
+
+            </div>
+        </form>
+
+        <form>
+            <button type="button" onclick="verifyFunction()">Verify Pending Doctors</button>
+            <div id="verify_div" hidden>
+
+            </div>
+
+        </form>
+           
+    </body>
+        <script>
+    function verifyFunction() {
+        var x = document.getElementById("verify_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    
+       function viewFunction(){
+        var x = document.getElementById("view_div");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>
+</html>
